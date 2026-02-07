@@ -1,0 +1,38 @@
+---
+import '@/styles/global.css';
+
+interface Props {
+  title: string;
+}
+
+const { title } = Astro.props;
+---
+
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{title} | Finance Toolbox</title>
+  </head>
+  <body class="min-h-screen flex flex-col bg-gray-50">
+    <header class="bg-white border-b border-gray-200 px-6 py-4">
+      <div class="max-w-7xl mx-auto flex items-center justify-between">
+        <a href="/tools/" class="text-xl font-bold text-gray-900 hover:text-blue-700 transition-colors">
+          Finance Toolbox
+        </a>
+        <nav class="flex gap-4">
+          <a href="/tools/real-estate/" class="text-sm text-gray-600 hover:text-blue-700 transition-colors">
+            Immobilien-Rechner
+          </a>
+        </nav>
+      </div>
+    </header>
+    <main class="flex-1 max-w-7xl mx-auto w-full px-6 py-8">
+      <slot />
+    </main>
+    <footer class="bg-white border-t border-gray-200 px-6 py-4 text-center text-sm text-gray-500">
+      Alle Angaben ohne Gewähr. Dies stellt keine Steuer- oder Finanzberatung dar.
+    </footer>
+  </body>
+</html>
